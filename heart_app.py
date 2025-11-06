@@ -35,11 +35,10 @@ st.title("❤️ Heart Disease Prediction App")
 
 Age = st.number_input("Enter Age:")
 Sex = st.selectbox("Gender:", ["Male", "Female"])
-# aur bhi features add kar...
+
 
 if st.button("Predict", key="predict_btn"):
-    # prediction logic yahan likh
-
+   
     result = model.predict([[Age, ...]])
     if result[0] == 1:
         st.error("⚠️ High chance of Heart Disease")
@@ -64,10 +63,10 @@ thallium = st.selectbox("Thalassemia:", [0, 1, 2, 3])
 
 if st.button("Predict", key="predict_btn2"):
 
-    # Gender ko numeric me convert karo
+   
     Sex_val = 1 if Sex == "Male" else 0
 
-    # Input features ko ek array me dalo (same order jaisa training me tha)
+   
     input_data = np.array([[Age, Sex_val, Chest_pain, BP, Cholestoral, FBS_over120, EKG_results,
                             Max_HR, Exercise_angina, ST_Depression, Slope_of_ST, Number_of_Major_Vessels_fluro, thallium]])
 
